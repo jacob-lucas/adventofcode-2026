@@ -3,13 +3,14 @@ package com.jacoblucas.adventofcode2026.day01;
 import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
 
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
 
 public class Day01Test {
-    private int[] testList = new int[]{
+    private final int[] testList = new int[]{
             57,
             57,
             55,
@@ -32,10 +33,10 @@ public class Day01Test {
             43,
             76};
 
-    private List<Integer> testIntList = Arrays.stream(testList).boxed().toList();
+    private final List<Integer> testIntList = Arrays.stream(testList).boxed().toList();
 
     @Test
     public void testThreeMostCommon() {
-        assertThat(Day01.nMostCommon(testIntList, 3), is(List.of(76, 43, 57)));
+        assertThat(Day01.nMostCommon(testIntList, 3, Comparator.reverseOrder()), is(List.of(76, 43, 57)));
     }
 }
