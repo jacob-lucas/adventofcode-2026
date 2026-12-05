@@ -24,6 +24,10 @@ public enum Waypoint {
 
     }
 
+    public char getCharacter() {
+        return character;
+    }
+
     public int distanceTo(Waypoint other) {
         if (this == other) {
             return Waypoint.values().length;
