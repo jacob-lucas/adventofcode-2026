@@ -5,11 +5,12 @@ import com.jacoblucas.adventofcode2026.utils.InputReader;
 import com.jacoblucas.adventofcode2026.utils.IntPair;
 
 import java.io.IOException;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class Day03 extends Day {
     static char TREE = '#';
-    static char GROUND = '.';
     static char[][] MAP;
 
     static void main() throws IOException {
@@ -84,6 +85,40 @@ public class Day03 extends Day {
 
     @Override
     public void part2() {
+        System.out.println(getRotatedSquareCount(MAP));
+    }
 
+    static int getRotatedSquareCount(char[][] map) {
+        int squareCount = 0;
+
+        Set<IntPair> trees = new HashSet<>();
+        for (int i = 0; i < map.length; i++) {
+            for (int j = 0; j < map[i].length; j++) {
+                if (map[i][j] == TREE) {
+                    trees.add(new IntPair(i, j));
+                }
+            }
+        }
+
+        // for every pair of trees
+        // figure out the step, turn it, and find the other two corners
+        for (IntPair a : trees) {
+            for (IntPair b : trees) {
+                if (a == b) {
+                    continue;
+                }
+
+                int down = b.left() - a.left();
+                int across = b.right() - a.right();
+                int turnedDown = across * -1;
+                IntPair c = new IntPair(b.left() + turnedDown, b.right() + down);
+                IntPair d =  new IntPair(a.left() + turnedDown, a.right() + down);
+                if (trees.contains(c) && trees.contains(d)) {
+                    squareCount++;
+                }
+            }
+        }
+
+        return squareCount / 4;
     }
 }
