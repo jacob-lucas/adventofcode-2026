@@ -34,6 +34,11 @@ public class Day04 extends Day {
 
     @Override
     public void part2() {
-
+        StringBuilder joinedBarcode = new StringBuilder();
+        for (final Barcode barcode : barcodes) {
+            joinedBarcode.append(barcode.str());
+        }
+        Barcode joined =  new Barcode(joinedBarcode.toString());
+        System.out.println(joined.minInstructionSize());
     }
 }
